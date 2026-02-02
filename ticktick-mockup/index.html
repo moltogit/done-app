@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TickTick - Task Management Reimagined</title>
+    <meta name="description"
+        content="A premium task management application inspired by TickTick with enhanced visual design and user experience">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Main App Container -->
+    <div class="app-container">
+        <!-- App Navigation (Left Icon Menu) -->
+        <nav class="app-nav">
+            <div class="app-nav-top">
+                <button class="app-nav-item active" data-module="tasks" title="Tareas">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M9 11L12 14L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" fill="none" />
+                        <path
+                            d="M21 12V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V5C3 3.89543 3.89543 3 5 3H16"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+                    </svg>
+                </button>
+
+                <button class="app-nav-item" data-module="calendar" title="Calendario">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"
+                            fill="none" />
+                        <path d="M3 10H21M8 2V6M16 2V6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <circle cx="8" cy="14" r="1" fill="currentColor" />
+                        <circle cx="12" cy="14" r="1" fill="currentColor" />
+                        <circle cx="16" cy="14" r="1" fill="currentColor" />
+                        <circle cx="8" cy="18" r="1" fill="currentColor" />
+                        <circle cx="12" cy="18" r="1" fill="currentColor" />
+                    </svg>
+                </button>
+
+                <button class="app-nav-item" data-module="habits" title="Hábitos">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none" />
+                        <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <circle cx="12" cy="12" r="2" fill="currentColor" />
+                    </svg>
+                </button>
+
+                <button class="app-nav-item" data-module="pomodoro" title="Pomodoro">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="2" fill="none" />
+                        <path d="M12 9V13L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <path d="M10 5C10 5 11 3 12 3C13 3 14 5 14 5" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" />
+                    </svg>
+                </button>
+
+                <button class="app-nav-item" data-module="search" title="Búsqueda">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none" />
+                        <path d="M16 16L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </button>
+
+                <button class="app-nav-item" data-module="eisenhower" title="Eisenhower Matrix">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <rect x="3" y="3" width="8" height="8" rx="1" stroke="currentColor" stroke-width="2"
+                            fill="none" />
+                        <rect x="13" y="3" width="8" height="8" rx="1" stroke="currentColor" stroke-width="2"
+                            fill="none" />
+                        <rect x="3" y="13" width="8" height="8" rx="1" stroke="currentColor" stroke-width="2"
+                            fill="none" />
+                        <rect x="13" y="13" width="8" height="8" rx="1" stroke="currentColor" stroke-width="2"
+                            fill="none" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="app-nav-bottom">
+                <button class="app-nav-item" data-module="settings" title="Configuración">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none" />
+                        <path
+                            d="M12 1V3M12 21V23M4.22 4.22L5.64 5.64M18.36 18.36L19.78 19.78M1 12H3M21 12H23M4.22 19.78L5.64 18.36M18.36 5.64L19.78 4.22"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="16" r="14" fill="url(#gradient1)" />
+                        <path d="M10 16L14 20L22 12" stroke="white" stroke-width="2.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <defs>
+                            <linearGradient id="gradient1" x1="0" y1="0" x2="32" y2="32">
+                                <stop offset="0%" stop-color="#667eea" />
+                                <stop offset="100%" stop-color="#764ba2" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <h1>Done</h1>
+                </div>
+                <button class="btn-icon" id="addTaskBtn" title="Nueva tarea">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="sidebar-search">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                    <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5" fill="none" />
+                    <path d="M11 11L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+                <input type="text" placeholder="Buscar tareas...">
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-item active" data-view="inbox">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                            <path d="M2 5L9 2L16 5V13L9 16L2 13V5Z" stroke="currentColor" stroke-width="1.5"
+                                fill="none" />
+                        </svg>
+                        <span>Inbox</span>
+                        <span class="badge">12</span>
+                    </div>
+                    <div class="nav-item" data-view="today">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                            <rect x="3" y="4" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.5"
+                                fill="none" />
+                            <path d="M3 7H15M6 3V5M12 3V5" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" />
+                        </svg>
+                        <span>Hoy</span>
+                        <span class="badge badge-primary">5</span>
+                    </div>
+                    <div class="nav-item" data-view="week">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                            <rect x="3" y="4" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.5"
+                                fill="none" />
+                            <path d="M6 9H12M6 12H9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                        </svg>
+                        <span>Próximos 7 días</span>
+                        <span class="badge">18</span>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-header">
+                        <span>Listas</span>
+                        <button class="btn-icon-small">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+                                <path d="M7 3V11M3 7H11" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="nav-item" data-view="work">
+                        <div class="color-dot" style="background: #f59e0b;"></div>
+                        <span>Trabajo</span>
+                        <span class="badge">8</span>
+                    </div>
+                    <div class="nav-item" data-view="personal">
+                        <div class="color-dot" style="background: #10b981;"></div>
+                        <span>Personal</span>
+                        <span class="badge">4</span>
+                    </div>
+                    <div class="nav-item" data-view="shopping">
+                        <div class="color-dot" style="background: #3b82f6;"></div>
+                        <span>Compras</span>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="nav-item" data-view="ideas">
+                        <div class="color-dot" style="background: #8b5cf6;"></div>
+                        <span>Ideas</span>
+                        <span class="badge">7</span>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-header">
+                        <span>Etiquetas</span>
+                    </div>
+                    <div class="nav-item">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M2 6L8 2L14 6L8 10L2 6Z" fill="#ef4444" opacity="0.2" />
+                            <path d="M2 6L8 2L14 6L8 10L2 6Z" stroke="#ef4444" stroke-width="1.5" fill="none" />
+                        </svg>
+                        <span>Urgente</span>
+                    </div>
+                    <div class="nav-item">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M2 6L8 2L14 6L8 10L2 6Z" fill="#06b6d4" opacity="0.2" />
+                            <path d="M2 6L8 2L14 6L8 10L2 6Z" stroke="#06b6d4" stroke-width="1.5" fill="none" />
+                        </svg>
+                        <span>Reuniones</span>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">
+                        <span>MU</span>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name">Matias Usuario</div>
+                        <div class="user-plan">Premium</div>
+                    </div>
+                    <button class="btn-icon-small">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <circle cx="8" cy="4" r="1.5" fill="currentColor" />
+                            <circle cx="8" cy="8" r="1.5" fill="currentColor" />
+                            <circle cx="8" cy="12" r="1.5" fill="currentColor" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <div class="header-left">
+                    <h2 id="viewTitle">Inbox</h2>
+                    <span class="task-count">12 tareas</span>
+                </div>
+                <div class="header-right">
+                    <div class="view-switcher">
+                        <button class="view-btn active" data-layout="list" title="Vista de lista">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                                <path d="M3 5H15M3 9H15M3 13H15" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+                        <button class="view-btn" data-layout="kanban" title="Vista Kanban">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                                <rect x="3" y="3" width="4" height="12" rx="1" stroke="currentColor" stroke-width="1.5"
+                                    fill="none" />
+                                <rect x="9" y="3" width="4" height="8" rx="1" stroke="currentColor" stroke-width="1.5"
+                                    fill="none" />
+                            </svg>
+                        </button>
+                        <button class="view-btn" data-layout="calendar" title="Vista de calendario">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                                <rect x="3" y="4" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.5"
+                                    fill="none" />
+                                <path d="M3 7H15" stroke="currentColor" stroke-width="1.5" />
+                            </svg>
+                        </button>
+                    </div>
+                    <button class="btn-icon" id="filterBtn" title="Filtros">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                            <path d="M3 5H15M5 9H13M7 13H11" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" />
+                        </svg>
+                    </button>
+                    <button class="btn-icon" id="sortBtn" title="Ordenar">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                            <path d="M6 4V14M6 14L3 11M6 14L9 11M12 14V4M12 4L15 7M12 4L9 7" stroke="currentColor"
+                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- List View -->
+            <div class="task-container" id="listView">
+                <div class="task-section">
+                    <div class="section-header">
+                        <h3>Hoy</h3>
+                        <span class="section-count">5 tareas</span>
+                    </div>
+                    <div class="task-list">
+                        <div class="task-item priority-high" data-task="1">
+                            <div class="task-checkbox">
+                                <input type="checkbox" id="task1">
+                                <label for="task1"></label>
+                            </div>
+                            <div class="task-content">
+                                <div class="task-title">Revisar propuesta de diseño para cliente</div>
+                                <div class="task-meta">
+                                    <span class="task-time">
+                                        <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+                                            <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.2"
+                                                fill="none" />
+                                            <path d="M7 4V7L9 9" stroke="currentColor" stroke-width="1.2"
+                                                stroke-linecap="round" />
+                                        </svg>
+                                        14:00
+                                    </span>
+                                    <span class="task-tag tag-urgent">Urgente</span>
+                                    <span class="task-list-label">Trabajo</span>
+                                </div>
+                            </div>
+                            <div class="task-actions">
+                                <button class="btn-icon-small">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                        <path d="M8 3V8L11 11" stroke="currentColor" stroke-width="1.5"
+                                            stroke-linecap="round" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="task-item priority-medium" data-task="2">
+                            <div class="task-checkbox">
+                                <input type="checkbox" id="task2">
+                                <label for="task2"></label>
+                            </div>
+                            <div class="task-content">
+                                <div class="task-title">Llamar al dentista para agendar cita</div>
+                                <div class="task-meta">
+                                    <span class="task-time">
+                                        <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+                                            <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.2"
+                                                fill="none" />
+                                            <path d="M7 4V7L9 9" stroke="currentColor" stroke-width="1.2"
+                                                stroke-linecap="round" />
+                                        </svg>
+                                        16:30
+                                    </span>
+                                    <span class="task-list-label">Personal</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task-item" data-task="3">
+                            <div class="task-checkbox">
+                                <input type="checkbox" id="task3">
+                                <label for="task3"></label>
+                            </div>
+                            <div class="task-content">
+                                <div class="task-title">Preparar presentación para reunión del equipo</div>
+                                <div class="task-meta">
+                                    <span class="task-tag tag-meeting">Reuniones</span>
+                                    <span class="task-list-label">Trabajo</span>
+                                    <span class="task-subtasks">
+                                        <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+                                            <path d="M3 7H11M7 3V11" stroke="currentColor" stroke-width="1.2"
+                                                stroke-linecap="round" />
+                                        </svg>
+                                        2/5
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task-item completed" data-task="4">
+                            <div class="task-checkbox">
+                                <input type="checkbox" id="task4" checked>
+                                <label for="task4"></label>
+                            </div>
+                            <div class="task-content">
+                                <div class="task-title">Enviar reporte mensual</div>
+                                <div class="task-meta">
+                                    <span class="task-list-label">Trabajo</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task-item priority-low" data-task="5">
+                            <div class="task-checkbox">
+                                <input type="checkbox" id="task5">
+                                <label for="task5"></label>
+                            </div>
+                            <div class="task-content">
+                                <div class="task-title">Leer artículo sobre productividad</div>
+                                <div class="task-meta">
+                                    <span class="task-list-label">Ideas</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="task-section">
+                    <div class="section-header">
+                        <h3>Mañana</h3>
+                        <span class="section-count">3 tareas</span>
+                    </div>
+                    <div class="task-list">
+                        <div class="task-item" data-task="6">
+                            <div class="task-checkbox">
+                                <input type="checkbox" id="task6">
+                                <label for="task6"></label>
+                            </div>
+                            <div class="task-content">
+                                <div class="task-title">Comprar ingredientes para la cena</div>
+                                <div class="task-meta">
+                                    <span class="task-list-label">Compras</span>
+                                    <span class="task-subtasks">
+                                        <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+                                            <path d="M3 7H11M7 3V11" stroke="currentColor" stroke-width="1.2"
+                                                stroke-linecap="round" />
+                                        </svg>
+                                        0/4
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task-item priority-medium" data-task="7">
+                            <div class="task-checkbox">
+                                <input type="checkbox" id="task7">
+                                <label for="task7"></label>
+                            </div>
+                            <div class="task-content">
+                                <div class="task-title">Revisar código del proyecto nuevo</div>
+                                <div class="task-meta">
+                                    <span class="task-time">
+                                        <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+                                            <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.2"
+                                                fill="none" />
+                                            <path d="M7 4V7L9 9" stroke="currentColor" stroke-width="1.2"
+                                                stroke-linecap="round" />
+                                        </svg>
+                                        10:00
+                                    </span>
+                                    <span class="task-list-label">Trabajo</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task-item" data-task="8">
+                            <div class="task-checkbox">
+                                <input type="checkbox" id="task8">
+                                <label for="task8"></label>
+                            </div>
+                            <div class="task-content">
+                                <div class="task-title">Hacer ejercicio 30 minutos</div>
+                                <div class="task-meta">
+                                    <span class="task-list-label">Personal</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="task-input-container">
+                    <button class="add-task-btn">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                            <path d="M9 4V14M4 9H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                        </svg>
+                        <span>Agregar tarea</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kanban View (Hidden by default) -->
+            <div class="kanban-container hidden" id="kanbanView">
+                <div class="kanban-column">
+                    <div class="kanban-header">
+                        <h3>Por hacer</h3>
+                        <span class="kanban-count">8</span>
+                    </div>
+                    <div class="kanban-cards">
+                        <div class="kanban-card priority-high">
+                            <div class="card-title">Revisar propuesta de diseño para cliente</div>
+                            <div class="card-meta">
+                                <span class="card-tag tag-urgent">Urgente</span>
+                                <span class="card-time">14:00</span>
+                            </div>
+                        </div>
+                        <div class="kanban-card">
+                            <div class="card-title">Llamar al dentista para agendar cita</div>
+                            <div class="card-meta">
+                                <span class="card-time">16:30</span>
+                            </div>
+                        </div>
+                        <div class="kanban-card">
+                            <div class="card-title">Comprar ingredientes para la cena</div>
+                            <div class="card-meta">
+                                <span class="card-subtasks">0/4</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kanban-column">
+                    <div class="kanban-header">
+                        <h3>En progreso</h3>
+                        <span class="kanban-count">3</span>
+                    </div>
+                    <div class="kanban-cards">
+                        <div class="kanban-card priority-medium">
+                            <div class="card-title">Preparar presentación para reunión del equipo</div>
+                            <div class="card-meta">
+                                <span class="card-tag tag-meeting">Reuniones</span>
+                                <span class="card-subtasks">2/5</span>
+                            </div>
+                        </div>
+                        <div class="kanban-card">
+                            <div class="card-title">Revisar código del proyecto nuevo</div>
+                            <div class="card-meta">
+                                <span class="card-time">Mañana 10:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kanban-column">
+                    <div class="kanban-header">
+                        <h3>Completado</h3>
+                        <span class="kanban-count">1</span>
+                    </div>
+                    <div class="kanban-cards">
+                        <div class="kanban-card completed">
+                            <div class="card-title">Enviar reporte mensual</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calendar View (Hidden by default) -->
+            <div class="calendar-container hidden" id="calendarView">
+                <div class="calendar-header">
+                    <button class="btn-icon">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                            <path d="M11 5L7 9L11 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <h3>Febrero 2026</h3>
+                    <button class="btn-icon">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                            <path d="M7 5L11 9L7 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="calendar-grid">
+                    <div class="calendar-day-header">Dom</div>
+                    <div class="calendar-day-header">Lun</div>
+                    <div class="calendar-day-header">Mar</div>
+                    <div class="calendar-day-header">Mié</div>
+                    <div class="calendar-day-header">Jue</div>
+                    <div class="calendar-day-header">Vie</div>
+                    <div class="calendar-day-header">Sáb</div>
+
+                    <div class="calendar-day other-month">26</div>
+                    <div class="calendar-day other-month">27</div>
+                    <div class="calendar-day other-month">28</div>
+                    <div class="calendar-day other-month">29</div>
+                    <div class="calendar-day other-month">30</div>
+                    <div class="calendar-day other-month">31</div>
+                    <div class="calendar-day today">
+                        <span class="day-number">1</span>
+                        <div class="day-tasks">
+                            <div class="day-task priority-high"></div>
+                            <div class="day-task priority-medium"></div>
+                            <div class="day-task"></div>
+                            <div class="day-task"></div>
+                            <div class="day-task"></div>
+                        </div>
+                    </div>
+                    <div class="calendar-day">
+                        <span class="day-number">2</span>
+                        <div class="day-tasks">
+                            <div class="day-task"></div>
+                            <div class="day-task priority-medium"></div>
+                            <div class="day-task"></div>
+                        </div>
+                    </div>
+                    <div class="calendar-day">
+                        <span class="day-number">3</span>
+                        <div class="day-tasks">
+                            <div class="day-task"></div>
+                        </div>
+                    </div>
+                    <div class="calendar-day"><span class="day-number">4</span></div>
+                    <div class="calendar-day"><span class="day-number">5</span></div>
+                    <div class="calendar-day">
+                        <span class="day-number">6</span>
+                        <div class="day-tasks">
+                            <div class="day-task"></div>
+                            <div class="day-task"></div>
+                        </div>
+                    </div>
+                    <div class="calendar-day"><span class="day-number">7</span></div>
+                    <div class="calendar-day"><span class="day-number">8</span></div>
+                    <div class="calendar-day"><span class="day-number">9</span></div>
+                    <div class="calendar-day"><span class="day-number">10</span></div>
+                    <div class="calendar-day"><span class="day-number">11</span></div>
+                    <div class="calendar-day"><span class="day-number">12</span></div>
+                    <div class="calendar-day"><span class="day-number">13</span></div>
+                    <div class="calendar-day"><span class="day-number">14</span></div>
+                    <div class="calendar-day"><span class="day-number">15</span></div>
+                    <div class="calendar-day"><span class="day-number">16</span></div>
+                    <div class="calendar-day"><span class="day-number">17</span></div>
+                    <div class="calendar-day"><span class="day-number">18</span></div>
+                    <div class="calendar-day"><span class="day-number">19</span></div>
+                    <div class="calendar-day"><span class="day-number">20</span></div>
+                    <div class="calendar-day"><span class="day-number">21</span></div>
+                    <div class="calendar-day"><span class="day-number">22</span></div>
+                    <div class="calendar-day"><span class="day-number">23</span></div>
+                    <div class="calendar-day"><span class="day-number">24</span></div>
+                    <div class="calendar-day"><span class="day-number">25</span></div>
+                    <div class="calendar-day"><span class="day-number">26</span></div>
+                    <div class="calendar-day"><span class="day-number">27</span></div>
+                    <div class="calendar-day"><span class="day-number">28</span></div>
+                </div>
+            </div>
+
+            <!-- Habits View (Hidden by default) -->
+            <div class="habits-container hidden" id="habitsView">
+                <div class="habits-grid">
+                    <div class="habit-card">
+                        <div class="habit-header">
+                            <div class="habit-icon"
+                                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                                    <path d="M12 2L15 8L22 9L17 14L18 21L12 18L6 21L7 14L2 9L9 8L12 2Z" fill="white" />
+                                </svg>
+                            </div>
+                            <div class="habit-info">
+                                <h3>Meditación</h3>
+                                <p>10 minutos diarios</p>
+                            </div>
+                        </div>
+                        <div class="habit-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 70%;"></div>
+                            </div>
+                            <span class="progress-text">7/10 días</span>
+                        </div>
+                        <div class="habit-streak">
+                            <div class="streak-day completed">L</div>
+                            <div class="streak-day completed">M</div>
+                            <div class="streak-day completed">M</div>
+                            <div class="streak-day completed">J</div>
+                            <div class="streak-day completed">V</div>
+                            <div class="streak-day completed">S</div>
+                            <div class="streak-day current">D</div>
+                        </div>
+                    </div>
+
+                    <div class="habit-card">
+                        <div class="habit-header">
+                            <div class="habit-icon"
+                                style="background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                                    <path
+                                        d="M20 21V19C20 16.7909 18.2091 15 16 15H8C5.79086 15 4 16.7909 4 19V21M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z"
+                                        stroke="white" stroke-width="2" fill="none" />
+                                </svg>
+                            </div>
+                            <div class="habit-info">
+                                <h3>Ejercicio</h3>
+                                <p>30 minutos</p>
+                            </div>
+                        </div>
+                        <div class="habit-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 50%;"></div>
+                            </div>
+                            <span class="progress-text">5/10 días</span>
+                        </div>
+                        <div class="habit-streak">
+                            <div class="streak-day completed">L</div>
+                            <div class="streak-day">M</div>
+                            <div class="streak-day completed">M</div>
+                            <div class="streak-day completed">J</div>
+                            <div class="streak-day">V</div>
+                            <div class="streak-day completed">S</div>
+                            <div class="streak-day current">D</div>
+                        </div>
+                    </div>
+
+                    <div class="habit-card">
+                        <div class="habit-header">
+                            <div class="habit-icon"
+                                style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                                    <path
+                                        d="M12 6.25278V19.2528M12 6.25278C10.8321 5.47686 9.24649 5 7.5 5C5.75351 5 4.16789 5.47686 3 6.25278V19.2528C4.16789 18.4769 5.75351 18 7.5 18C9.24649 18 10.8321 18.4769 12 19.2528M12 6.25278C13.1679 5.47686 14.7535 5 16.5 5C18.2465 5 19.8321 5.47686 21 6.25278V19.2528C19.8321 18.4769 18.2465 18 16.5 18C14.7535 18 13.1679 18.4769 12 19.2528"
+                                        stroke="white" stroke-width="2" fill="none" />
+                                </svg>
+                            </div>
+                            <div class="habit-info">
+                                <h3>Lectura</h3>
+                                <p>20 páginas</p>
+                            </div>
+                        </div>
+                        <div class="habit-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 90%;"></div>
+                            </div>
+                            <span class="progress-text">9/10 días</span>
+                        </div>
+                        <div class="habit-streak">
+                            <div class="streak-day completed">L</div>
+                            <div class="streak-day completed">M</div>
+                            <div class="streak-day completed">M</div>
+                            <div class="streak-day completed">J</div>
+                            <div class="streak-day completed">V</div>
+                            <div class="streak-day completed">S</div>
+                            <div class="streak-day current">D</div>
+                        </div>
+                    </div>
+
+                    <div class="habit-card">
+                        <div class="habit-header">
+                            <div class="habit-icon"
+                                style="background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                                    <path
+                                        d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
+                                        stroke="white" stroke-width="2" fill="none" />
+                                </svg>
+                            </div>
+                            <div class="habit-info">
+                                <h3>Agua</h3>
+                                <p>8 vasos al día</p>
+                            </div>
+                        </div>
+                        <div class="habit-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%;"></div>
+                            </div>
+                            <span class="progress-text">6/10 días</span>
+                        </div>
+                        <div class="habit-streak">
+                            <div class="streak-day completed">L</div>
+                            <div class="streak-day completed">M</div>
+                            <div class="streak-day">M</div>
+                            <div class="streak-day completed">J</div>
+                            <div class="streak-day completed">V</div>
+                            <div class="streak-day">V</div>
+                            <div class="streak-day current">D</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pomodoro View (Hidden by default) -->
+            <div class="pomodoro-container hidden" id="pomodoroView">
+                <div class="pomodoro-timer">
+                    <div class="timer-display">
+                        <svg class="timer-circle" viewBox="0 0 200 200">
+                            <circle cx="100" cy="100" r="90" fill="none" stroke="var(--bg-tertiary)" stroke-width="8" />
+                            <circle cx="100" cy="100" r="90" fill="none" stroke="url(#gradient)" stroke-width="8"
+                                stroke-dasharray="565" stroke-dashoffset="141" stroke-linecap="round"
+                                transform="rotate(-90 100 100)" />
+                            <defs>
+                                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="timer-time">25:00</div>
+                    </div>
+                    <div class="timer-controls">
+                        <button class="btn btn-primary timer-btn-start">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                                <path d="M8 5V19L19 12L8 5Z" fill="white" />
+                            </svg>
+                            Iniciar
+                        </button>
+                        <button class="btn btn-secondary timer-btn-reset">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M4 12C4 7.58172 7.58172 4 12 4C14.5264 4 16.7792 5.17108 18.2454 7M20 12C20 16.4183 16.4183 20 12 20C9.47362 20 7.22082 18.8289 5.75463 17"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+                            </svg>
+                            Reiniciar
+                        </button>
+                    </div>
+                    <div class="timer-mode">
+                        <button class="mode-btn active" data-mode="work">Trabajo</button>
+                        <button class="mode-btn" data-mode="short">Descanso Corto</button>
+                        <button class="mode-btn" data-mode="long">Descanso Largo</button>
+                    </div>
+                </div>
+                <div class="pomodoro-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">🍅</div>
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Pomodoros Hoy</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-value">6h</div>
+                        <div class="stat-label">Tiempo Total</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔥</div>
+                        <div class="stat-value">7</div>
+                        <div class="stat-label">Racha (días)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search View (Hidden by default) -->
+            <div class="search-container hidden" id="searchView">
+                <div class="search-header">
+                    <div class="search-input-wrapper">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none" />
+                            <path d="M16 16L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        <input type="text" class="search-input-large" placeholder="Buscar tareas, listas, etiquetas...">
+                    </div>
+                    <div class="search-filters">
+                        <button class="filter-chip active">Todas</button>
+                        <button class="filter-chip">Tareas</button>
+                        <button class="filter-chip">Listas</button>
+                        <button class="filter-chip">Etiquetas</button>
+                    </div>
+                </div>
+                <div class="search-results">
+                    <div class="search-section">
+                        <h3>Tareas recientes</h3>
+                        <div class="search-result-item">
+                            <div class="result-icon">
+                                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                                    <circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.5" fill="none" />
+                                </svg>
+                            </div>
+                            <div class="result-content">
+                                <div class="result-title">Revisar propuesta de diseño para cliente</div>
+                                <div class="result-meta">
+                                    <span class="result-list">Trabajo</span>
+                                    <span class="result-date">Hoy, 14:00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="search-result-item">
+                            <div class="result-icon">
+                                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                                    <circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.5" fill="none" />
+                                </svg>
+                            </div>
+                            <div class="result-content">
+                                <div class="result-title">Preparar presentación para reunión del equipo</div>
+                                <div class="result-meta">
+                                    <span class="result-list">Trabajo</span>
+                                    <span class="result-date">Mañana</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="search-result-item">
+                            <div class="result-icon">
+                                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                                    <circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.5" fill="none" />
+                                </svg>
+                            </div>
+                            <div class="result-content">
+                                <div class="result-title">Comprar ingredientes para la cena</div>
+                                <div class="result-meta">
+                                    <span class="result-list">Personal</span>
+                                    <span class="result-date">Hoy</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Eisenhower Matrix View (Hidden by default) -->
+            <div class="eisenhower-container hidden" id="eisenhowerView">
+                <div class="eisenhower-grid">
+                    <div class="eisenhower-quadrant urgent-important">
+                        <div class="quadrant-header">
+                            <h3>Urgente e Importante</h3>
+                            <span class="quadrant-count">3</span>
+                        </div>
+                        <div class="quadrant-tasks">
+                            <div class="eisenhower-task priority-high" draggable="true">
+                                <div class="task-checkbox">
+                                    <input type="checkbox" id="ei-task-1">
+                                </div>
+                                <div class="task-content">
+                                    <div class="task-title">Revisar propuesta de diseño</div>
+                                    <div class="task-meta">
+                                        <span class="task-time">Hoy, 14:00</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="eisenhower-task priority-high" draggable="true">
+                                <div class="task-checkbox">
+                                    <input type="checkbox" id="ei-task-2">
+                                </div>
+                                <div class="task-content">
+                                    <div class="task-title">Llamar al dentista</div>
+                                    <div class="task-meta">
+                                        <span class="task-time">Hoy, 16:30</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="eisenhower-quadrant not-urgent-important">
+                        <div class="quadrant-header">
+                            <h3>No Urgente pero Importante</h3>
+                            <span class="quadrant-count">4</span>
+                        </div>
+                        <div class="quadrant-tasks">
+                            <div class="eisenhower-task" draggable="true"">
+                                <div class="task-checkbox">
+                                    <input type="checkbox" id="ei-task-3">
+                                </div>
+                                <div class="task-content">
+                                    <div class="task-title">Planificar proyecto trimestral</div>
+                                    <div class="task-meta">
+                                        <span class="task-time">Esta semana</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="eisenhower-task" draggable="true"">
+                                <div class="task-checkbox">
+                                    <input type="checkbox" id="ei-task-4">
+                                </div>
+                                <div class="task-content">
+                                    <div class="task-title">Aprender nueva tecnología</div>
+                                    <div class="task-meta">
+                                        <span class="task-time">Próxima semana</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="eisenhower-quadrant urgent-not-important">
+                        <div class="quadrant-header">
+                            <h3>Urgente pero No Importante</h3>
+                            <span class="quadrant-count">2</span>
+                        </div>
+                        <div class="quadrant-tasks">
+                            <div class="eisenhower-task priority-medium" draggable="true">
+                                <div class="task-checkbox">
+                                    <input type="checkbox" id="ei-task-5">
+                                </div>
+                                <div class="task-content">
+                                    <div class="task-title">Responder emails</div>
+                                    <div class="task-meta">
+                                        <span class="task-time">Hoy</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="eisenhower-quadrant not-urgent-not-important">
+                        <div class="quadrant-header">
+                            <h3>Ni Urgente ni Importante</h3>
+                            <span class="quadrant-count">1</span>
+                        </div>
+                        <div class="quadrant-tasks">
+                            <div class="eisenhower-task" draggable="true"">
+                                <div class="task-checkbox">
+                                    <input type="checkbox" id="ei-task-6">
+                                </div>
+                                <div class="task-content">
+                                    <div class="task-title">Organizar escritorio</div>
+                                    <div class="task-meta">
+                                        <span class="task-time">Cuando tenga tiempo</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Task Detail Panel -->
+        <aside class="detail-panel" id="detailPanel">
+            <div class="detail-header">
+                <button class="btn-icon" id="closeDetailBtn">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                        <path d="M5 5L13 13M5 13L13 5" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                    </svg>
+                </button>
+                <button class="btn-icon">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                        <circle cx="9" cy="4" r="1.5" fill="currentColor" />
+                        <circle cx="9" cy="9" r="1.5" fill="currentColor" />
+                        <circle cx="9" cy="14" r="1.5" fill="currentColor" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="detail-content">
+                <div class="detail-task-header">
+                    <div class="task-checkbox large">
+                        <input type="checkbox" id="detailTaskCheck">
+                        <label for="detailTaskCheck"></label>
+                    </div>
+                    <textarea class="detail-title"
+                        placeholder="Nombre de la tarea">Revisar propuesta de diseño para cliente</textarea>
+                </div>
+
+                <div class="detail-section">
+                    <div class="detail-field">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                            <rect x="3" y="4" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.5"
+                                fill="none" />
+                            <path d="M3 7H15M6 3V5M12 3V5" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" />
+                        </svg>
+                        <div class="field-content">
+                            <span class="field-label">Fecha límite</span>
+                            <span class="field-value">Hoy, 14:00</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-field">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                            <path d="M9 2L11 7L16 7L12 11L14 16L9 13L4 16L6 11L2 7L7 7L9 2Z" stroke="currentColor"
+                                stroke-width="1.5" fill="none" />
+                        </svg>
+                        <div class="field-content">
+                            <span class="field-label">Prioridad</span>
+                            <span class="field-value priority-badge high">Alta</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-field">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                            <path d="M2 6L9 2L16 6V13L9 16L2 13V5Z" stroke="currentColor" stroke-width="1.5"
+                                fill="none" />
+                        </svg>
+                        <div class="field-content">
+                            <span class="field-label">Lista</span>
+                            <span class="field-value">
+                                <div class="color-dot" style="background: #f59e0b;"></div>
+                                Trabajo
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="detail-field">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                            <path d="M2 6L8 2L14 6L8 10L2 6Z" fill="#ef4444" opacity="0.2" />
+                            <path d="M2 6L8 2L14 6L8 10L2 6Z" stroke="#ef4444" stroke-width="1.5" fill="none" />
+                        </svg>
+                        <div class="field-content">
+                            <span class="field-label">Etiquetas</span>
+                            <div class="tags-list">
+                                <span class="tag tag-urgent">Urgente</span>
+                                <button class="btn-add-tag">+ Agregar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <div class="section-title">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                            <path d="M3 7H11M7 3V11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                        </svg>
+                        <span>Subtareas</span>
+                    </div>
+                    <div class="subtasks-list">
+                        <div class="subtask-item">
+                            <div class="task-checkbox small">
+                                <input type="checkbox" id="subtask1" checked>
+                                <label for="subtask1"></label>
+                            </div>
+                            <span class="subtask-text completed">Revisar mockups iniciales</span>
+                        </div>
+                        <div class="subtask-item">
+                            <div class="task-checkbox small">
+                                <input type="checkbox" id="subtask2">
+                                <label for="subtask2"></label>
+                            </div>
+                            <span class="subtask-text">Preparar feedback detallado</span>
+                        </div>
+                        <div class="subtask-item">
+                            <div class="task-checkbox small">
+                                <input type="checkbox" id="subtask3">
+                                <label for="subtask3"></label>
+                            </div>
+                            <span class="subtask-text">Agendar reunión de seguimiento</span>
+                        </div>
+                        <button class="add-subtask-btn">+ Agregar subtarea</button>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <div class="section-title">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                            <path d="M3 3H15V15H3V3Z" stroke="currentColor" stroke-width="1.5" fill="none" />
+                            <path d="M3 7H15" stroke="currentColor" stroke-width="1.5" />
+                        </svg>
+                        <span>Descripción</span>
+                    </div>
+                    <textarea class="detail-description"
+                        placeholder="Agregar descripción...">Revisar la propuesta de diseño completa que envió el equipo creativo. Verificar que cumpla con los requisitos del cliente y preparar comentarios constructivos.</textarea>
+                </div>
+
+                <div class="detail-section">
+                    <div class="section-title">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                            <path d="M8 3V9L12 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5" fill="none" />
+                        </svg>
+                        <span>Actividad</span>
+                    </div>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+                                    <path d="M3 7L6 10L11 4" stroke="currentColor" stroke-width="1.5"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <div class="activity-content">
+                                <span class="activity-text">Subtarea completada: "Revisar mockups iniciales"</span>
+                                <span class="activity-time">Hace 2 horas</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+                                    <path d="M7 2V7L10 10" stroke="currentColor" stroke-width="1.5"
+                                        stroke-linecap="round" />
+                                </svg>
+                            </div>
+                            <div class="activity-content">
+                                <span class="activity-text">Fecha límite establecida</span>
+                                <span class="activity-time">Hace 5 horas</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+                                    <path d="M7 2L9 5L12 5L10 8L11 11L7 9L3 11L4 8L2 5L5 5L7 2Z" fill="currentColor" />
+                                </svg>
+                            </div>
+                            <div class="activity-content">
+                                <span class="activity-text">Prioridad cambiada a Alta</span>
+                                <span class="activity-time">Ayer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Quick Add Task Modal -->
+    <div class="modal hidden" id="quickAddModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Nueva tarea</h3>
+                <button class="btn-icon" id="closeModalBtn">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                        <path d="M5 5L13 13M5 13L13 5" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="text" class="quick-task-input" placeholder="¿Qué necesitas hacer?">
+                <div class="quick-task-options">
+                    <button class="quick-option">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <rect x="2" y="3" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.5"
+                                fill="none" />
+                        </svg>
+                        Fecha
+                    </button>
+                    <button class="quick-option">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M8 2L10 6L14 6L11 9L12 13L8 10L4 13L5 9L2 6L6 6L8 2Z" stroke="currentColor"
+                                stroke-width="1.5" fill="none" />
+                        </svg>
+                        Prioridad
+                    </button>
+                    <button class="quick-option">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M2 5L8 2L14 5V11L8 14L2 11V5Z" stroke="currentColor" stroke-width="1.5"
+                                fill="none" />
+                        </svg>
+                        Lista
+                    </button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelTaskBtn">Cancelar</button>
+                <button class="btn btn-primary">Crear tarea</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
+

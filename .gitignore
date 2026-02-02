@@ -1,0 +1,5 @@
+node_modules/
+.gradle/
+target/
+.env
+.DS_Store

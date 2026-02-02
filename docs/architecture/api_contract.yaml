@@ -1,0 +1,262 @@
+openapi: 3.0.0
+info:
+  title: Done App API
+  version: 1.0.0
+  description: API for the Done task management application.
+
+servers:
+  - url: /api/v1
+    description: V1 API
+
+paths:
+  # ============================
+  # TASKS
+  # ============================
+  /tasks:
+    get:
+      summary: List tasks
+      description: Get tasks filtered by list, date, or view (inbox, today, week).
+      parameters:
+        - name: view
+          in: query
+          schema:
+            type: string
+            enum: [inbox, today, week, all]
+        - name: listId
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: search
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of tasks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Task'
+    post:
+      summary: Create task
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskCreate'
+      responses:
+        '201':
+          description: Task created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+
+  /tasks/{id}:
+    patch:
+      summary: Update task status/details
+      description: Used for Kanban moves (status), Eisenhower moves (priority), or simple edits.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                is_completed:
+                  type: boolean
+                status:
+                  type: string
+                  enum: [todo, in_progress, completed]
+                priority:
+                  type: string
+                  enum: [high, medium, low, none]
+                list_id:
+                  type: string
+                  format: uuid
+                due_date:
+                  type: string
+                  format: date-time
+      responses:
+        '200':
+          description: Updated task
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+    delete:
+      summary: Delete task
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Task deleted
+
+  # ============================
+  # HABITS
+  # ============================
+  /habits:
+    get:
+      summary: Get all habits with current progress
+      responses:
+        '200':
+          description: List of habits
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Habit'
+  
+  /habits/{id}/log:
+    post:
+      summary: Log progress for a habit
+      description: Used to check off a day or add progress (minutes/pages).
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                date:
+                  type: string
+                  format: date
+                value:
+                  type: integer
+                  description: Amount completed. If omitted, assumes target value (complete).
+      responses:
+        '200':
+          description: Log updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HabitLog'
+
+  # ============================
+  # POMODORO
+  # ============================
+  /pomodoro/sync:
+    post:
+      summary: Sync Pomodoro Timer
+      description: Submit a completed session.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [start_time, duration_minutes]
+              properties:
+                task_id:
+                  type: string
+                  format: uuid
+                start_time:
+                  type: string
+                  format: date-time
+                duration_minutes:
+                  type: integer
+                type:
+                  type: string
+                  enum: [work, short_break, long_break]
+      responses:
+        '201':
+          description: Session recorded
+
+components:
+  schemas:
+    Task:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+          enum: [todo, in_progress, completed]
+        priority:
+          type: string
+          enum: [high, medium, low, none]
+        list_id:
+          type: string
+          format: uuid
+        tags:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tag'
+    
+    TaskCreate:
+      type: object
+      required: [title]
+      properties:
+        title:
+          type: string
+        list_id:
+          type: string
+          format: uuid
+        priority:
+          type: string
+          enum: [high, medium, low, none]
+
+    Habit:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        log_history:
+          type: array
+          items:
+            $ref: '#/components/schemas/HabitLog'
+        streak:
+          type: integer
+    
+    HabitLog:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        value:
+          type: integer
+        is_completed:
+          type: boolean
+
+    Tag:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        color:
+          type: string
